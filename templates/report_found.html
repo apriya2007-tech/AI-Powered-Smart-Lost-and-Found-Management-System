@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Report Found Item | FindBack{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <div class="form-container">
+
+        <h1>Report a Found Item</h1>
+
+        <p class="form-subtitle">
+            Help someone recover their lost belongings by reporting an item you found.
+        </p>
+
+        <form action="{{ url_for('report_found') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Item Name</label>
+            <input
+                type="text"
+                name="item_name"
+                placeholder="Example: Black Wallet"
+                required
+            >
+
+            <label>Item Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Documents</option>
+                <option>Electronics</option>
+                <option>Bags</option>
+                <option>Wallets</option>
+                <option>Keys</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                placeholder="Describe the found item..."
+                rows="4"
+                required
+            ></textarea>
+
+            <label>Found Location</label>
+            <input
+                type="text"
+                name="location"
+                placeholder="Where did you find it?"
+                required
+            >
+
+            <label>Date Found</label>
+            <input
+                type="date"
+                name="incident_date"
+                required
+            >
+
+            <label>Upload Item Image (Optional)</label>
+
+            <input
+                type="file"
+                name="image"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            >
+
+            <small>
+                Allowed formats: JPG, JPEG and PNG.
+                Maximum size: 5 MB.
+            </small>
+
+            <button type="submit" class="submit-btn">
+                Submit Found Item Report
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

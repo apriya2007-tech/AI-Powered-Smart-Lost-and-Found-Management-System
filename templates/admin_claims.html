@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Admin - Ownership Claim Review</h1>
+
+    <p>Review ownership claims submitted by users.</p>
+
+    {% if claims %}
+
+        {% for claim in claims %}
+
+            <div class="item-card">
+
+                <h3>{{ claim.item_name }}</h3>
+
+                <p><strong>Category:</strong> {{ claim.category }}</p>
+
+                <p><strong>Claimant:</strong> {{ claim.claimant_name }}</p>
+
+                <p><strong>Claim Details:</strong></p>
+
+                <p>{{ claim.claim_description }}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ claim.claim_status }}
+                </p>
+
+                <p>
+                    <strong>Submitted:</strong>
+                    {{ claim.created_at }}
+                </p>
+
+                {% if claim.claim_status == 'pending' %}
+
+                    <form method="POST"
+                          action="{{ url_for('review_claim', claim_id=claim.claim_id, action='approve') }}">
+
+                        <button type="submit">Approve Claim</button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('review_claim', claim_id=claim.claim_id, action='reject') }}">
+
+                        <button type="submit">Reject Claim</button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No ownership claims have been submitted yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

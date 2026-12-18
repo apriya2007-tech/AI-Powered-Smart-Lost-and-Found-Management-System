@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Report - FindBack{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Edit Your Report</h1>
+    <p>Update the details of your reported item.</p>
+
+    <form method="POST">
+
+        <label>Item Name</label>
+        <input type="text" name="item_name"
+               value="{{ item.item_name }}" required>
+
+        <label>Category</label>
+        <input type="text" name="category"
+               value="{{ item.category }}" required>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ item.description }}</textarea>
+
+        <label>Last Seen / Found Location</label>
+        <input type="text" name="location"
+               value="{{ item.location }}" required>
+
+        <label>Incident Date</label>
+        <input type="date" name="incident_date"
+               value="{{ item.incident_date }}" required>
+
+        <button type="submit">Update Report</button>
+
+    </form>
+</div>
+
+{% endblock %}

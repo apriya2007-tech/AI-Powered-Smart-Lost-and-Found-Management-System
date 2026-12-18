@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Smart Lost & Found{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">AI-POWERED SMART PLATFORM</p>
+
+        <h1>Lost Something?<br>
+        Let's Help You Find It.</h1>
+
+        <p class="hero-description">
+            Report lost belongings, discover found items
+            and reconnect with what matters through
+            intelligent matching.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/report-lost" class="btn primary-btn">Report Lost Item</a>
+            <a href="/report-found" class="btn secondary-btn">Report Found Item</a>
+        </div>
+    </div>
+</section>
+<section class="features">
+    <div class="section-heading">
+        <p>OUR SERVICES</p>
+        <h2>How FindBack Works</h2>
+        <span>Helping people reconnect with their belongings.</span>
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Report Lost Items</h3>
+            <p>Submit information about belongings you have lost.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Report Found Items</h3>
+            <p>Share details about items you have discovered.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Smart Item Matching</h3>
+            <p>Discover possible matches through intelligent analysis.</p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

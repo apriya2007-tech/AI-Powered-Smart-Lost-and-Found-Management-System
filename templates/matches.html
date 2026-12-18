@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Smart Item Matching</h1>
+
+    <p>Review possible matches between lost and found items.</p>
+
+    {% if matches %}
+
+        {% for match in matches %}
+
+            <div class="card">
+
+                <h3>{{ match.lost_name }} (Lost)</h3>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ match.lost_category }}
+                </p>
+
+                <hr>
+
+                <h3>{{ match.found_name }} (Found)</h3>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ match.found_category }}
+                </p>
+
+                <p>
+                    <strong>Similarity Score:</strong>
+                    {{ match.score }}%
+                </p>
+
+                <p>
+                    Possible match. Please verify the item
+                    before confirming.
+                </p>
+
+                
+             {% if match.match_status == 'suggested' %}
+
+                <form method="POST"
+                  action="{{ url_for('update_match_status', match_id=match.match_id, action='confirm') }}">
+                 <button type="submit">Confirm Match</button>
+                </form>
+
+               <form method="POST"
+                action="{{ url_for('update_match_status', match_id=match.match_id, action='reject') }}">
+                <button type="submit">Reject Match</button>
+                </form>
+
+               {% else %}
+            <p>
+            <strong>Status:</strong> {{ match.match_status }}
+            </p>
+            {% endif %}           
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No possible matches found yet.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('view_items') }}">
+        Back to Items
+    </a>
+
+</div>
+
+{% endblock %}

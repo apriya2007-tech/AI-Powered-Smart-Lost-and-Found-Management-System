@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Report Lost Item | FindBack{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <div class="form-container">
+
+        <h1>Report a Lost Item</h1>
+
+        <p class="form-subtitle">
+            Provide the details below to help us find your lost belongings.
+        </p>
+
+        <form action="{{ url_for('report_lost') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Item Name</label>
+            <input
+                type="text"
+                name="item_name"
+                placeholder="Example: College ID Card"
+                required
+            >
+
+            <label>Item Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Documents</option>
+                <option>Electronics</option>
+                <option>Bags</option>
+                <option>Wallets</option>
+                <option>Keys</option>
+                <option>Other</option>
+            </select>
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                placeholder="Describe your lost item..."
+                rows="4"
+                required
+            ></textarea>
+
+            <label>Last Seen Location</label>
+            <input
+                type="text"
+                name="location"
+                placeholder="Where did you last see it?"
+                required
+            >
+
+            <label>Date Lost</label>
+            <input
+                type="date"
+                name="incident_date"
+                required
+            >
+
+            <label>Upload Item Image (Optional)</label>
+
+            <input
+                type="file"
+                name="image"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            >
+
+            <small>
+                Allowed formats: JPG, JPEG and PNG.
+                Maximum size: 5 MB.
+            </small>
+
+            <button type="submit" class="submit-btn">
+                Submit Lost Item Report
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

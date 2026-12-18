@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Login | FindBack{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+    <div class="form-container">
+
+        <h1>Welcome Back!</h1>
+
+        <p class="form-subtitle">
+            Login to your FindBack account.
+        </p>
+
+        <form action="/login" method="POST">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email address" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="submit-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:20px;">
+            Don't have an account?
+            <a href="/register">Register Here</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

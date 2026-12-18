@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Ownership Verification</h1>
+
+    <p>
+        Submit your claim to verify that this item belongs to you.
+    </p>
+
+    <form method="POST">
+
+        <label for="claim_description">
+            Explain why this item belongs to you:
+        </label>
+
+        <textarea
+            id="claim_description"
+            name="claim_description"
+            rows="6"
+            placeholder="Describe identifying details that are not publicly visible in the item report."
+            required
+        ></textarea>
+
+        <button type="submit">
+            Submit Ownership Claim
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

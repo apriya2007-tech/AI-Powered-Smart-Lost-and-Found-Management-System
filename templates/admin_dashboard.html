@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Welcome to the FindBack Administration Panel.</p>
+
+    <div class="dashboard-grid">
+
+        <div class="item-card">
+            <h3>Total Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="item-card">
+            <h3>Total Lost Reports</h3>
+            <h2>{{ total_lost }}</h2>
+        </div>
+
+        <div class="item-card">
+            <h3>Total Found Reports</h3>
+            <h2>{{ total_found }}</h2>
+        </div>
+
+        <div class="item-card">
+            <h3>Pending Claims</h3>
+            <h2>{{ pending_claims }}</h2>
+        </div>
+
+        <div class="item-card">
+            <h3>Approved Claims</h3>
+            <h2>{{ approved_claims }}</h2>
+        </div>
+
+        <div class="item-card">
+            <h3>Rejected Claims</h3>
+            <h2>{{ rejected_claims }}</h2>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('admin_claims') }}">
+        <button type="button">Manage Ownership Claims</button>
+    </a>
+
+</div>
+
+{% endblock %}

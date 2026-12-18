@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>My Notifications</h1>
+
+    <p>Check updates about your lost and found reports.</p>
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <div class="item-card">
+
+                <p>{{ notification.message }}</p>
+
+                <small>{{ notification.created_at }}</small>
+
+                {% if notification.is_read == 0 %}
+
+                    <p><strong>New</strong></p>
+
+                    <form method="POST"
+                          action="{{ url_for('mark_notification_read', notification_id=notification.id) }}">
+
+                        <button type="submit">Mark as Read</button>
+
+                    </form>
+
+                {% else %}
+
+                    <p><strong>Read</strong></p>
+
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You don't have any notifications yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
